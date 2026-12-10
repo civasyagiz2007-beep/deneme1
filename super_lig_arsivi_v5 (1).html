@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Süper Lig Arşivi | 2017–2026</title>
+<style>
+:root{--bg:#070809;--panel:#111418;--panel2:#181d23;--line:#2a3038;--text:#f2f4f6;--muted:#929daa;--lime:#d8ff45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px max(20px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#0d1013}
+.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:.13em}.ball{width:36px;height:36px;border:2px solid var(--lime);color:var(--lime);border-radius:50%;display:grid;place-items:center}
+.sub{font-size:10px;letter-spacing:.17em;color:var(--muted);margin:4px 0 0 48px}
+main{max-width:1180px;margin:auto;padding:34px 20px 70px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:850}
+h1{font-size:clamp(32px,5vw,53px);line-height:1.02;letter-spacing:-.05em;margin:9px 0 12px}.desc{color:var(--muted);max-width:640px;margin:0}
+.selectbox{width:250px;flex:none}.selectbox label{display:block;font-size:10px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}
+select,input{width:100%;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit;outline:none}select:focus,input:focus{border-color:var(--lime)}
+.season-meta{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:30px;font-size:12px;color:var(--muted)}.pill b{color:var(--text)}
+.section{margin-top:32px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:13px}.sectionhead h2{font-size:21px;margin:4px 0 0}.hint{font-size:11px;color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:690px}th{padding:12px 13px;text-align:right;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#171c22}th:nth-child(2),td:nth-child(2){text-align:left}td{padding:11px 13px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}tr:hover td{background:#171c22}.team{display:flex;align-items:center;gap:10px;font-weight:750}.points{font-weight:900;color:var(--lime)}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:14px}.leaderbox{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}.leaderhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.leaderhead h3{margin:0;font-size:17px}.leaderhead span{color:var(--lime);font-size:10px;letter-spacing:.13em}.leaderrow{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid #222830}.leaderrow:last-child{border:0}.rank{font-size:17px;color:var(--muted);font-weight:900}.playername{font-weight:750}.clubline{font-size:11px;color:var(--muted);margin-top:2px}.score{font-size:22px;font-weight:950;color:var(--lime);min-width:28px;text-align:right}.pending{color:#727d89;font-size:12px;font-weight:500}
+.notice{margin-top:18px;padding:13px 15px;border:1px solid #3a432a;background:#141910;color:#c7d0b0;border-radius:9px;font-size:12px}.sources{margin-top:12px;color:var(--muted);font-size:11px}.sources a{color:var(--lime);text-decoration:none}
+footer{border-top:1px solid var(--line);padding:23px max(20px,calc((100% - 1180px)/2));color:var(--muted);font-size:11px}
+@media(max-width:760px){.hero{display:block}.selectbox{width:100%;margin-top:20px}.leaders{grid-template-columns:1fr}.season-meta{margin:18px 0}.section{margin-top:25px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="ball">⚽</div><div>SÜPER LİG <span style="color:var(--lime)">ARŞİVİ</span></div></div><div class="sub">2017-18 SEZONUNDAN İTİBAREN · TÜRKİYE</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Sezonluk futbol veri arşivi</div><h1>Ligin hafızası.<br><span style="color:var(--lime)">2017’den bugüne.</span></h1><p class="desc">Bir sezon seç; puan tablosunu, gol krallığını ve asist krallığını aynı sayfada incele.</p></div>
+<div class="selectbox"><label for="seasonSelect">Sezon seçimi</label><select id="seasonSelect"></select></div></section>
+<div class="season-meta"><div class="pill">Sezon <b id="seasonLabel">2024-25</b></div><div class="pill">Şampiyon <b id="champion">Galatasaray</b></div><div class="pill">Arşiv başlangıcı <b>2017-18</b></div></div>
+<section class="section"><div class="sectionhead"><div><div class="eyebrow">Sıralama</div><h2>Lig puan tablosu</h2></div><div class="hint">G · B · M · P</div></div>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Takım</th><th>G</th><th>B</th><th>M</th><th>P</th></tr></thead><tbody id="standings"></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><div><div class="eyebrow">Sezon performansı</div><h2>Gol ve asist krallığı</h2></div><div class="hint">İlk 5 futbolcu · lig maçları</div></div>
+<div class="leaders">
+<div class="leaderbox"><div class="leaderhead"><h3>⚽ Gol krallığı</h3><span>TOP 5</span></div><div id="goalLeaders"></div></div>
+<div class="leaderbox"><div class="leaderhead"><h3>✦ Asist krallığı</h3><span>TOP 5</span></div><div id="assistLeaders"></div></div>
+</div></section>
+<div class="notice" id="notice"></div>
+<div class="sources">Veri kaynakları: <a href="https://all90.net/lig/2017-18/" target="_blank" rel="noopener">2017-18 puan tablosu</a> · <a href="https://all90.net/lig/2018-19/" target="_blank" rel="noopener">2018-19 puan tablosu</a> · <a href="https://all90.net/lig/2020-21/" target="_blank" rel="noopener">2020-21 puan tablosu</a> · <a href="https://www.tff.org/Default.aspx?pageID=545" target="_blank" rel="noopener">TFF gol kralları arşivi</a> · <a href="https://sporzip.com/gol-kralligi/super-lig?sezon=2017" target="_blank" rel="noopener">Sporzip gol listeleri</a> · <a href="https://tahminal.com/istatistik/turkiye-super-lig/istatistikler?sezon=2018-2019" target="_blank" rel="noopener">Tahminal oyuncu sıralamaları</a> · <a href="https://www.goal.com/tr/haber/sueper-ligde-2019-2020-sezonu-gol-kralligi-ve-asist-kralligi-yarisi/f4jxou3av59w131sv34e139vw" target="_blank" rel="noopener">Goal.com</a> · <a href="https://puandurumu.com/super-lig/istatistikler/2025-2026" target="_blank" rel="noopener">PuanDurumu</a> · <a href="https://fbref.com/en/comps/26/history/Super-Lig-Seasons" target="_blank" rel="noopener">FBref</a>.</div>
+</main><footer>SÜPER LİG ARŞİVİ · 2017-18 → 2025-26</footer>
+<script>
+const seasonKeys=["2017-18","2018-19","2019-20","2020-21","2021-22","2022-23","2023-24","2024-25","2025-26"];
+const champions={"2017-18":"Galatasaray","2018-19":"Galatasaray","2019-20":"İstanbul Başakşehir","2020-21":"Beşiktaş","2021-22":"Trabzonspor","2022-23":"Galatasaray","2023-24":"Galatasaray","2024-25":"Galatasaray","2025-26":"Galatasaray"};
+
+const topScorers={
+"2017-18":[["Bafétimbi Gomis","Galatasaray",29],["Burak Yılmaz","Trabzonspor",23],["Adis Jahović","Göztepe / Konyaspor",19],["Emmanuel Adebayor","Başakşehir",15],["Giuliano","Fenerbahçe",14]],
+"2018-19":[["Mbaye Diagne","Galatasaray",30],["Vedat Muriqi","Çaykur Rizespor",17],["Burak Yılmaz","Beşiktaş",16],["Papiss Cissé","Alanyaspor",16],["Hugo Rodallega","Trabzonspor",15]],
+"2019-20":[["Alexander Sørloth","Trabzonspor",24],["Papiss Cissé","Alanyaspor",22],["Adis Jahović","Antalyaspor",17],["Vedat Muriqi","Fenerbahçe",15],["Bogdan Stancu","Gençlerbirliği",14]],
+"2020-21":[["Aaron Boupendza","Hatayspor",22],["Cyle Larin","Beşiktaş",19],["Mame Diouf","Hatayspor",19],["Adem Büyük","Yeni Malatyaspor",17],["Muhammet Demir","Gaziantep FK",15]],
+"2021-22":[["Umut Bozok","Kasımpaşa",20],["Mario Balotelli","Adana Demirspor",18],["Ayoub El Kaabi","Hatayspor",18],["Joel Pohjanpalo","Çaykur Rizespor",16],["Serdar Dursun","Fenerbahçe",15]],
+"2022-23":[["Enner Valencia","Fenerbahçe",29],["Mbaye Diagne","Fatih Karagümrük",23],["Mauro Icardi","Galatasaray",22],["Fabio Borini","Fatih Karagümrük",19],["Umut Nayir","Ümraniyespor",17]],
+"2023-24":[["Mauro Icardi","Galatasaray",25],["Edin Džeko","Fenerbahçe",21],["Rey Manaj","Sivasspor",18],["Krzysztof Piątek","Başakşehir",17],["Adam Buksa","Antalyaspor",16]],
+"2024-25":[["Victor Osimhen","Galatasaray",26],["Krzysztof Piątek","Başakşehir",21],["Youssef En-Nesyri","Fenerbahçe",20],["Simon Banza","Trabzonspor",19],["Ali Sowe","Çaykur Rizespor",19]],
+"2025-26":[["Eldor Shomurodov","Başakşehir",22],["Paul Onuachu","Trabzonspor",22],["Talisca","Fenerbahçe",19],["Victor Osimhen","Galatasaray",15],["Mohamed Bayo","Gaziantep FK",15]]
+};
+const topAssists={
+"2017-18":[["Edin Višća","Başakşehir",16],["Garry Rodrigues","Galatasaray",11],["Emre Akbaba","Alanyaspor",10],["Sofiane Feghouli","Galatasaray",9],["Emre Belözoğlu","Başakşehir",9]],
+"2018-19":[["Edin Višća","Başakşehir",14],["Ricardo Quaresma","Beşiktaş",11],["Adem Ljajić","Beşiktaş",11],["Anthony Nwakaeme","Trabzonspor",10],["Emrah Başsan","Erzurumspor",10]],
+"2019-20":[["Edin Višća","Başakşehir",13],["Ömer Bayram","Galatasaray",10],["Caner Erkin","Beşiktaş",10],["Haris Hajradinović","Kasımpaşa",8],["Bernard Mensah","Kayserispor",8]],
+"2020-21":[["Rachid Ghezzal","Beşiktaş",17],["Max Gradel","Sivasspor",13],["Karim Hafez","Yeni Malatyaspor",9],["Caner Erkin","Fenerbahçe",9],["Atiba Hutchinson","Beşiktaş",9]],
+"2021-22":[["Matías Vargas","Adana Demirspor",13],["Efecan Karaca","Alanyaspor",12],["Edin Višća","Trabzonspor",12],["Max Gradel","Sivasspor",11],["Tayfur Bingöl","Alanyaspor",10]],
+"2022-23":[["Kerem Aktürkoğlu","Galatasaray",11],["Guilherme Sityá","Konyaspor",9],["Fabio Borini","Fatih Karagümrük",8],["Mauro Icardi","Galatasaray",7],["Younès Belhanda","Adana Demirspor",7]],
+"2023-24":[["Dries Mertens","Galatasaray",16],["Dušan Tadić","Fenerbahçe",14],["Haris Hajradinović","Kasımpaşa",14],["Deniz Türüç","Başakşehir",12],["Sebastian Szymański","Fenerbahçe",11]],
+"2024-25":[["Dušan Tadić","Fenerbahçe",13],["Emre Kılınç","Samsunspor",12],["Yunus Akgün","Galatasaray",10],["Muhammed Cham","Trabzonspor",10],["Romulo","Göztepe",9]],
+"2025-26":[["Marco Asensio","Fenerbahçe",12],["Barış Alper Yılmaz","Galatasaray",11],["Qazim Laçi","Çaykur Rizespor",9],["Yunus Akgün","Galatasaray",9],["Florent Hadergjonaj","Alanyaspor",9]]
+};
+
+const standings={
+"2017-18":[
+["Galatasaray",24,3,7,75],["Fenerbahçe",21,9,4,72],["İstanbul Başakşehir",22,6,6,72],["Beşiktaş",21,8,5,71],["Trabzonspor",15,10,9,55],["Göztepe",13,10,11,49],["Sivasspor",14,6,14,48],["Kasımpaşa",13,7,14,46],["Kayserispor",12,8,14,44],["Yeni Malatyaspor",11,10,13,43],["Akhisarspor",11,9,14,42],["Alanyaspor",11,7,16,40],["Bursaspor",11,6,17,39],["Antalyaspor",10,8,16,38],["Konyaspor",9,9,16,36],["Osmanlıspor",8,9,17,33],["Gençlerbirliği",8,9,17,33],["Karabükspor",3,3,28,12]
+],
+"2018-19":[
+["Galatasaray",20,9,5,69],["İstanbul Başakşehir",19,10,5,67],["Beşiktaş",19,8,7,65],["Trabzonspor",18,9,7,63],["Yeni Malatyaspor",13,8,13,47],["Fenerbahçe",11,13,10,46],["Antalyaspor",13,6,15,45],["Konyaspor",9,17,8,44],["Alanyaspor",12,8,14,44],["Kayserispor",10,11,13,41],["Çaykur Rizespor",9,14,11,41],["Sivasspor",10,11,13,41],["Ankaragücü",11,7,16,40],["Kasımpaşa",11,6,17,39],["Göztepe",11,5,18,38],["Bursaspor",7,16,11,37],["Erzurumspor",8,11,15,35],["Akhisarspor",6,9,19,27]
+],
+"2019-20":[
+["İstanbul Başakşehir",20,9,5,69],["Trabzonspor",18,11,5,65],["Beşiktaş",19,5,10,62],["Sivasspor",17,9,8,60],["Alanyaspor",16,9,9,57],["Galatasaray",15,11,8,56],["Fenerbahçe",15,8,11,53],["Gaziantep FK",11,13,10,46],["Antalyaspor",11,12,11,45],["Kasımpaşa",12,7,15,43],["Göztepe",11,9,14,42],["Gençlerbirliği",9,9,16,36],["Konyaspor",8,12,14,36],["Denizlispor",9,8,17,35],["Çaykur Rizespor",10,5,19,35],["Yeni Malatyaspor",8,8,18,32],["Kayserispor",8,8,18,32],["Ankaragücü",7,11,16,32]
+],
+"2020-21":[
+["Beşiktaş",26,6,8,84],["Galatasaray",26,6,8,84],["Fenerbahçe",25,7,8,82],["Trabzonspor",19,14,7,71],["Sivasspor",16,17,7,65],["Hatayspor",17,10,13,61],["Alanyaspor",17,9,14,60],["Fatih Karagümrük",16,12,12,60],["Gaziantep FK",15,13,12,58],["Göztepe",13,12,15,51],["Konyaspor",12,14,14,50],["İstanbul Başakşehir",12,12,16,48],["Çaykur Rizespor",12,12,16,48],["Kasımpaşa",12,10,18,46],["Yeni Malatyaspor",10,15,15,45],["Antalyaspor",9,17,14,44],["Kayserispor",9,14,17,41],["Erzurumspor",10,10,20,40],["Ankaragücü",10,8,22,38],["Gençlerbirliği",10,8,22,38],["Denizlispor",6,10,24,28]
+],
+"2021-22":[
+["Trabzonspor",23,12,3,81],["Fenerbahçe",21,10,7,73],["Konyaspor",20,8,10,68],["Başakşehir",19,8,11,65],["Alanyaspor",19,7,12,64],["Beşiktaş",15,14,9,59],["Antalyaspor",16,11,11,59],["Fatih Karagümrük",16,9,13,57],["Adana Demirspor",15,10,13,55],["Sivasspor",14,12,12,54],["Kasımpaşa",15,8,15,53],["Hatayspor",15,8,15,53],["Galatasaray",14,10,14,52],["Kayserispor",12,11,15,47],["Gaziantep FK",12,10,16,46],["Giresunspor",12,9,17,45],["Çaykur Rizespor",10,6,22,36],["Altay",9,7,22,34],["Göztepe",7,7,24,28],["Yeni Malatyaspor",5,5,28,20]
+],
+"2022-23":[
+["Galatasaray",28,4,4,88],["Fenerbahçe",25,5,6,80],["Beşiktaş",23,9,4,78],["Adana Demirspor",20,9,7,69],["Başakşehir",18,8,10,62],["Trabzonspor",17,6,13,57],["Fatih Karagümrük",13,12,11,51],["Konyaspor",12,15,9,51],["Kayserispor",15,5,16,47],["Kasımpaşa",12,7,17,43],["Ankaragücü",12,6,18,42],["İstanbulspor",12,5,19,41],["Antalyaspor",11,8,17,41],["Sivasspor",11,8,17,41],["Alanyaspor",11,8,17,41],["Giresunspor",10,10,16,40],["Ümraniyespor",7,9,20,30],["Gaziantep FK",6,7,23,25],["Hatayspor",6,5,25,23]
+],
+"2023-24":[
+["Galatasaray",33,3,2,102],["Fenerbahçe",31,6,1,99],["Trabzonspor",21,4,13,67],["Başakşehir",18,7,13,61],["Kasımpaşa",16,8,14,56],["Beşiktaş",16,8,14,56],["Sivasspor",14,12,12,54],["Alanyaspor",12,16,10,52],["Çaykur Rizespor",14,8,16,50],["Antalyaspor",12,13,13,49],["Gaziantep FK",12,8,18,44],["Adana Demirspor",10,14,14,44],["Samsunspor",11,10,17,43],["Kayserispor",11,12,15,42],["Hatayspor",9,14,15,41],["Konyaspor",9,14,15,41],["Ankaragücü",8,16,14,40],["Fatih Karagümrük",10,10,18,40],["Pendikspor",9,10,19,37],["İstanbulspor",4,7,27,16]
+],
+"2024-25":[
+["Galatasaray",30,5,1,95],["Fenerbahçe",26,6,4,84],["Samsunspor",19,7,10,64],["Beşiktaş",17,11,8,62],["Başakşehir",16,6,14,54],["Eyüpspor",15,8,13,53],["Trabzonspor",13,12,11,51],["Göztepe",13,11,12,50],["Çaykur Rizespor",15,4,17,49],["Kasımpaşa",11,14,11,47],["Konyaspor",13,7,16,46],["Alanyaspor",12,9,15,45],["Kayserispor",11,12,13,45],["Gaziantep FK",12,9,15,45],["Antalyaspor",12,8,16,44],["Bodrum FK",9,10,17,37],["Sivasspor",9,8,19,35],["Hatayspor",6,8,22,26],["Adana Demirspor",3,5,28,2]
+],
+"2025-26":[
+["Galatasaray",24,5,5,77],["Fenerbahçe",21,11,2,74],["Trabzonspor",20,9,5,69],["Beşiktaş",17,9,8,60],["Başakşehir",16,9,9,57],["Göztepe",14,13,7,55],["Samsunspor",13,12,9,51],["Çaykur Rizespor",10,11,13,41],["Konyaspor",10,10,14,40],["Kocaelispor",9,10,15,37],["Alanyaspor",7,16,11,37],["Gaziantep FK",9,10,15,37],["Kasımpaşa",8,11,15,35],["Gençlerbirliği",9,7,18,34],["Eyüpspor",8,9,17,33],["Antalyaspor",8,8,18,32],["Kayserispor",6,12,16,30],["Fatih Karagümrük",8,6,20,30]
+]};
+function leaderRows(target,items){let box=document.getElementById(target);box.innerHTML="";let rows=items.slice(0,5);for(let i=0;i<5;i++){let row=document.createElement("div");row.className="leaderrow";if(rows[i]){let p=rows[i];row.innerHTML=`<span class="rank">${i+1}</span><div><div class="playername">${p[0]}</div><div class="clubline">${p[1]}</div></div><span class="score">${p[2]}</span>`}else{row.innerHTML=`<span class="rank">${i+1}</span><div><div class="playername pending">Veri doğrulanıyor</div><div class="clubline">Sıralama kaydı henüz eklenmedi</div></div><span class="score pending">—</span>`}box.append(row)}}
+function render(s){
+ document.getElementById("seasonLabel").textContent=s;document.getElementById("champion").textContent=champions[s]||"—";
+ let body=document.getElementById("standings");body.innerHTML="";
+ if(standings[s]){standings[s].forEach((r,i)=>{let tr=document.createElement("tr");tr.innerHTML=`<td>${i+1}</td><td><div class="team">${r[0]}</div></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="points">${r[4]}</td>`;body.append(tr)})}
+ else body.innerHTML=`<tr><td colspan="6"><div class="pending" style="text-align:center;padding:25px">Bu sezonun puan tablosu henüz eklenmedi.</div></td></tr>`;
+ leaderRows("goalLeaders",topScorers[s]||[]);leaderRows("assistLeaders",topAssists[s]||[]);
+ document.getElementById("notice").textContent="İstatistikler sezon sonu lig verilerinden derlenmiştir. Farklı sağlayıcıların asist tanımları ve eşit puanlı oyuncuları sıralama biçimleri değişebildiğinden, kaynaklar arasında küçük farklılıklar görülebilir. 2025-26 sezonunda gol krallığında eşitlik vardır.";
+}
+const sel=document.getElementById("seasonSelect");seasonKeys.slice().reverse().forEach(s=>{let o=document.createElement("option");o.value=s;o.textContent=s;sel.append(o)});sel.value="2024-25";sel.onchange=()=>render(sel.value);render(sel.value);
+</script></body></html>
